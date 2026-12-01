@@ -1,0 +1,15 @@
+# audience 适用于 notice() 的消息。PLAYER、ALL、ADMIN；渠道可组合 CHAT、ACTIONBAR、TITLE、SOUND。
+# {player}、{stage}、{cap}、{percent} 和 {clock} 在发送时展开；sound 使用原版声音 key。
+locked: {audience: PLAYER, channels: [ACTIONBAR], text: '<yellow>你尚未解锁这件物品。'}
+portal: {audience: PLAYER, channels: [ACTIONBAR, SOUND], text: '<red>这个维度尚未开放。', sound: 'minecraft:block.note_block.bass'}
+brief: {audience: PLAYER, channels: [CHAT], text: '<gold>{stage}</gold> <gray>· 等级上限 {cap}<newline>{description}<newline><aqua>输入 /ws altar 查看本阶段目标。'}
+personal: {audience: PLAYER, channels: [CHAT], text: '<green>你的个人阶段现为 {personal}。'}
+danger: {audience: PLAYER, channels: [ACTIONBAR], text: '<red>前方是危险环带，请准备好补给。'}
+milestone: {audience: ALL, channels: [CHAT, SOUND], text: '<gold>{player} 首次完成 {id}！', sound: 'minecraft:ui.toast.challenge_complete'}
+ritual: {audience: PLAYER, channels: [CHAT, TITLE, SOUND], text: '<gold>{stage}</gold>', subtitle: '<gray>{description}', sound: 'minecraft:ui.toast.challenge_complete'}
+donated: {audience: PLAYER, channels: [CHAT, SOUND], text: '<green>已捐献 {amount} {target}，本阶段累计 {total}。', sound: 'minecraft:entity.experience_orb.pickup'}
+large-donation: {audience: ALL, channels: [CHAT], text: '<gold>{player} 向祭坛捐献了 {amount} {target}。'}
+notice-hour: {audience: ALL, channels: [CHAT], text: '<gold>世界即将推进，{clock}。'}
+no-remote: {audience: PLAYER, channels: [CHAT], text: '<yellow>请在世界内找到推进祭坛。'}
+no-world: {audience: PLAYER, channels: [CHAT], text: '<yellow>此世界没有启用世界阶段。'}
+reward-preview: {audience: PLAYER, channels: [CHAT], text: '<gray>阶段奖励由服主在仪式命令表配置。'}

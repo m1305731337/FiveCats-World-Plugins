@@ -1,0 +1,79 @@
+# 受控世界来自 config.yml。区块快照在后台扫描，Bukkit 方块写入按 tick 限额执行。
+seal: {enabled: true, scan-existing: true, at-generation: true, edits-per-tick: 96, minimum-tps: 18}
+# 设置 veins 后，相应原版矿物在新区块内按此表重写；其他矿种保留原版分布。
+# IRON_ORE: {base: STONE, stage: 3, min-y: 0, max-y: 64, per-chunk: 3, size: 5}
+distribution:
+  ring-multipliers: {'0': 1.0, '3000': 1.5}
+  veins: {}
+ores:
+  COAL_ORE: {stage: 2, mask: STONE}
+  DEEPSLATE_COAL_ORE: {stage: 2, mask: DEEPSLATE}
+  COPPER_ORE: {stage: 2, mask: STONE}
+  DEEPSLATE_COPPER_ORE: {stage: 2, mask: DEEPSLATE}
+  IRON_ORE: {stage: 3, mask: STONE}
+  DEEPSLATE_IRON_ORE: {stage: 3, mask: DEEPSLATE}
+  GOLD_ORE: {stage: 4, mask: STONE}
+  DEEPSLATE_GOLD_ORE: {stage: 4, mask: DEEPSLATE}
+  REDSTONE_ORE: {stage: 4, mask: STONE}
+  DEEPSLATE_REDSTONE_ORE: {stage: 4, mask: DEEPSLATE}
+  DIAMOND_ORE: {stage: 5, mask: STONE}
+  DEEPSLATE_DIAMOND_ORE: {stage: 5, mask: DEEPSLATE}
+  EMERALD_ORE: {stage: 5, mask: STONE}
+  DEEPSLATE_EMERALD_ORE: {stage: 5, mask: DEEPSLATE}
+  LAPIS_ORE: {stage: 5, mask: STONE}
+  DEEPSLATE_LAPIS_ORE: {stage: 5, mask: DEEPSLATE}
+  NETHER_QUARTZ_ORE: {stage: 5, mask: NETHERRACK}
+  NETHER_GOLD_ORE: {stage: 6, mask: NETHERRACK}
+  ANCIENT_DEBRIS: {stage: 6, mask: NETHERRACK}
+# 工具表只作用于上面的矿物。未列出的工具不能挖受控矿；自定义工具可用 PDC 键作为名字。
+tools:
+  WOODEN_PICKAXE: []
+  STONE_PICKAXE: [COAL_ORE, DEEPSLATE_COAL_ORE, COPPER_ORE, DEEPSLATE_COPPER_ORE]
+  COPPER_PICKAXE: [COAL_ORE, DEEPSLATE_COAL_ORE, COPPER_ORE, DEEPSLATE_COPPER_ORE, IRON_ORE, DEEPSLATE_IRON_ORE]
+  IRON_PICKAXE: [COAL_ORE, DEEPSLATE_COAL_ORE, COPPER_ORE, DEEPSLATE_COPPER_ORE, IRON_ORE, DEEPSLATE_IRON_ORE, GOLD_ORE, DEEPSLATE_GOLD_ORE, REDSTONE_ORE, DEEPSLATE_REDSTONE_ORE, DIAMOND_ORE, DEEPSLATE_DIAMOND_ORE, EMERALD_ORE, DEEPSLATE_EMERALD_ORE, LAPIS_ORE, DEEPSLATE_LAPIS_ORE, NETHER_QUARTZ_ORE]
+  GOLDEN_PICKAXE: [COAL_ORE, DEEPSLATE_COAL_ORE, COPPER_ORE, DEEPSLATE_COPPER_ORE, IRON_ORE, DEEPSLATE_IRON_ORE, GOLD_ORE, DEEPSLATE_GOLD_ORE, REDSTONE_ORE, DEEPSLATE_REDSTONE_ORE, DIAMOND_ORE, DEEPSLATE_DIAMOND_ORE, EMERALD_ORE, DEEPSLATE_EMERALD_ORE, LAPIS_ORE, DEEPSLATE_LAPIS_ORE, NETHER_QUARTZ_ORE]
+  DIAMOND_PICKAXE: [COAL_ORE, DEEPSLATE_COAL_ORE, COPPER_ORE, DEEPSLATE_COPPER_ORE, IRON_ORE, DEEPSLATE_IRON_ORE, GOLD_ORE, DEEPSLATE_GOLD_ORE, REDSTONE_ORE, DEEPSLATE_REDSTONE_ORE, DIAMOND_ORE, DEEPSLATE_DIAMOND_ORE, EMERALD_ORE, DEEPSLATE_EMERALD_ORE, LAPIS_ORE, DEEPSLATE_LAPIS_ORE, NETHER_QUARTZ_ORE, NETHER_GOLD_ORE, ANCIENT_DEBRIS]
+  NETHERITE_PICKAXE: [COAL_ORE, DEEPSLATE_COAL_ORE, COPPER_ORE, DEEPSLATE_COPPER_ORE, IRON_ORE, DEEPSLATE_IRON_ORE, GOLD_ORE, DEEPSLATE_GOLD_ORE, REDSTONE_ORE, DEEPSLATE_REDSTONE_ORE, DIAMOND_ORE, DEEPSLATE_DIAMOND_ORE, EMERALD_ORE, DEEPSLATE_EMERALD_ORE, LAPIS_ORE, DEEPSLATE_LAPIS_ORE, NETHER_QUARTZ_ORE, NETHER_GOLD_ORE, ANCIENT_DEBRIS]
+place-unlock: {BEACON: 5, ENCHANTING_TABLE: 3, RESPAWN_ANCHOR: 5}
+use-unlock: {BEACON: 5, ENCHANTING_TABLE: 3, RESPAWN_ANCHOR: 5, SHULKER_BOX: 6}
+# 主城等绝不写入的长方体。示例 spawn: {world: world, min: [-100,-64,-100], max: [100,319,100]}
+protected-boxes: {}
+# 启用 hooks.cloudworlds 时，下列键值匹配的整张世界禁用自动地形写入。留空表示关闭这个标记。
+cloudworlds-protection: {meta-key: worldstage-protected, meta-value: 'true'}
+break-rules: {wilderness: true, claims: true}
+agriculture:
+  season: default
+  # 示例 berries: {material: SWEET_BERRY_BUSH, soil: [GRASS_BLOCK], stage: 2, seasons: [default], interval-ticks: 6000}
+  # 自定义植物可加 command，支持 {world} {x} {y} {z}
+  plants: {}
+# 示例 quarry: {world: world, min: [500,-64,500], max: [550,64,550], seconds: 86400}
+# 矿区支持 ring-min/ring-max、center-x/center-z、refill 矿物列表，以及 hotspot-period 秒/hotspot-radius/hotspot-speed。
+mines: {}
+border:
+  # 原版从中心到墙的距离；size API 在实现中转换为直径。
+  world-centers: {}  # 例如 world_nether: {x: 0, z: 0}
+  center-x: 0
+  center-z: 0
+  speed: 10
+  damage: 0.2
+  buffer: 5
+  mode: damage   # damage / teleport / vanilla
+  safe-search-radius: 4  # 越界传送时，在靠近边界的已加载格子中寻找最近安全落点
+  scales: {world_nether: 0.125}
+  # 内置预生成只在扩张时启动，从新环带起按行游标调用异步区块 API。
+  # 原版墙体颜色固定。此处是玩家靠近边界时的粒子色、密度、大小。
+  particles:
+    '1': {color: 'D8D8D8', density: 0.2, size: 0.8}
+    '6': {color: '890C20', density: 0.4, size: 1.0}
+  expansion-title: '世界正在苏醒…'
+  chunky: true
+  pregen: false
+  pregen-interval-ticks: 5
+  frontier-rewards: []
+  frontier-message: '{player} 踏上了新开放的土地'
+  guard-reset-commands: []
+messages:
+  locked-ore: '这个阶段或手中的工具还不能开采这种矿。'
+  locked-place: '当前阶段不能放置这种方块。'
+  locked-use: '当前阶段未开放这个方块。'
+  raid: '这个阶段尚未开放袭击。'

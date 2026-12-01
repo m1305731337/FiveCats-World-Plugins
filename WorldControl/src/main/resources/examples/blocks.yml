@@ -1,0 +1,149 @@
+# 完整的 rules.yml 示例。也可以只复制需要的规则，改 world / world_nether 为实际世界名。
+version: 1
+global:
+  blocks: {}
+worlds:
+  world_nether:
+    blocks:
+      fewer-debris:
+        kind: replace
+        source: minecraft:ancient_debris
+        target: minecraft:netherrack
+        environment: NETHER
+        min-height: 0
+        max-height: 128
+        chance: 0.8
+  world:
+    blocks:
+      plains-diamond-to-iron:
+        kind: replace
+        source: [minecraft:diamond_ore, minecraft:deepslate_diamond_ore]
+        target: minecraft:iron_ore
+        biomes: [minecraft:plains, minecraft:meadow]
+        min-height: -64
+        max-height: 32
+        chance: 0.8
+      copper-veins:
+        kind: vein
+        hosts: [minecraft:stone, minecraft:andesite]
+        target: minecraft:copper_ore
+        min-height: 4
+        max-height: 70
+        count: 4
+        size: 9
+        distribution: CUSTOM
+        bands:
+          - {min: 4, max: 19, weight: 1}
+          - {min: 20, max: 45, weight: 3}
+          - {min: 46, max: 70, weight: 1}
+        environment: NORMAL
+        exclude-biomes: [minecraft:deep_dark]
+        discard-chance-on-air-exposure: 0.7
+      static-physics:
+        kind: update
+        action: physics
+        source: '*'
+        allow: false
+        whitelist-above: [minecraft:redstone_wire, minecraft:torch, minecraft:sugar_cane]
+        active: false
+      keep-falling:
+        kind: update
+        action: physics
+        source: [minecraft:sand, minecraft:gravel]
+        allow: true
+      horizontal-lava:
+        kind: update
+        action: fluid-flow
+        source: minecraft:lava
+        direction: horizontal
+        allow: false
+      stop-water-sources:
+        kind: update
+        action: fluid-source
+        source: minecraft:water
+        allow: false
+      stop-cobble-generators:
+        kind: update
+        action: fluid-mix
+        source: [minecraft:cobblestone, minecraft:obsidian, minecraft:stone]
+        allow: false
+      no-snow-ice:
+        kind: update
+        action: formation
+        source: [minecraft:snow, minecraft:ice]
+        allow: false
+      preserve-leaves:
+        kind: update
+        action: leaves-decay
+        source: '*'
+        allow: false
+      slower-wheat:
+        kind: growth
+        source: minecraft:wheat
+        rate: 0.65
+        max-age: 6
+        bonemeal:
+          enabled: true
+          chance: 0.75
+          max-age: 5
+      taller-plants:
+        kind: growth
+        source: [minecraft:bamboo, minecraft:cactus, minecraft:sugar_cane]
+        max-height-blocks: 3
+      faster-saplings:
+        kind: growth
+        source: [minecraft:oak_sapling, minecraft:birch_sapling]
+        rate: 2.0
+        min-height: 48
+        max-height: 120
+        extra-samples-per-tick: 2048
+      stop-mycelium:
+        kind: update
+        action: spread
+        source: minecraft:mycelium
+        allow: false
+      amethyst-rate:
+        kind: growth
+        source: minecraft:budding_amethyst
+        rate: 0.6
+      survival-bedrock:
+        kind: place
+        source: minecraft:bedrock
+        game-modes: [SURVIVAL]
+        op: false
+        without-permission: worldcontrol.bypass.bedrock
+        allow: false
+      group-spawner-break:
+        kind: break
+        source: minecraft:spawner
+        permission: worldcontrol.group.visitor
+        allow: false
+      deny-chest-open:
+        kind: interact
+        source: [minecraft:chest, minecraft:trapped_chest]
+        teams: [visitors]
+        allow: false
+      protect-spawners:
+        kind: explosion
+        source: minecraft:spawner
+        causes: [CREEPER, TNT, GHAST, WITHER]
+        allow: false
+      no-moving:
+        kind: piston
+        source: [minecraft:bedrock, minecraft:spawner, minecraft:diamond_block]
+        allow: false
+      marked-only-example:
+        kind: retro
+        active: false
+        automatic: false
+        source: minecraft:diamond_block
+        target: minecraft:iron_block
+        center-chunk-x: 0
+        center-chunk-z: 0
+        radius-chunks: 2
+        min-height: 48
+        max-height: 100
+        chance: 1.0
+        placed-only: true
+        skip-tile-entities: true
+

@@ -1,0 +1,98 @@
+# 在 Paper AsyncStructureSpawnEvent 上直接取消未解锁结构。已有结构继续保留。
+vanilla:
+  enabled: true
+  allow-unlisted: false
+  unlock:
+    '1': []
+    '2': [mineshaft, mineshaft_mesa]
+    '3': [desert_pyramid, jungle_pyramid, pillager_outpost, village_plains, village_desert, village_savanna, village_snowy, village_taiga]
+    '4': [shipwreck, shipwreck_beached, ocean_ruin_cold, ocean_ruin_warm, mansion, monument, igloo, swamp_hut, buried_treasure, trail_ruins, trial_chambers]
+    '5': [fortress, bastion_remnant, stronghold, ruined_portal, ruined_portal_desert, ruined_portal_jungle, ruined_portal_mountain, ruined_portal_nether, ruined_portal_ocean, ruined_portal_swamp, nether_fossil]
+    '6': [end_city, ancient_city]
+# file 可填写 structures/ 下的结构方块 .nbt 文件名。未填时生成内置 3×3 营地。
+# chance 是每个新区块一次的概率。模板只放在足迹全部已加载、没有领地、原为空气且有地面支撑的位置。
+reset-edits-per-tick: 32
+spawn-clearance: 96
+altar-clearance: 24
+map-fallback-paper: true
+# 额外的主城/祭坛缓冲区，每个键含 world/x/z/radius。保护方块长方体在 blocks.yml。
+reserved-centers: {}
+sites:
+  abandoned_village:
+    file: abandoned_village.nbt
+    stage: 1
+    chance: 0.001
+    limit: 12
+    spacing: 240
+    ring-min: 110
+    biomes: [plains, sunflower_plains, savanna]
+    random-rotation: true
+    height-mode: surface
+    guards: 0
+    loot:
+      WHEAT: {min: 2, max: 6, chance: 1}
+      BREAD: {min: 1, max: 3, chance: 0.7}
+  camp:
+    reset-seconds: 604800
+    preserve-player-edits: true
+    stage: 1
+    chance: 0.002
+    limit: 40
+    spacing: 150
+    ring-min: 100
+    ring-max: 15000
+    biomes: []
+    guard-type: ZOMBIE
+    guards: 1
+    loot:
+      BREAD: {min: 1, max: 3, chance: 1, stage: 1}
+      STICK: {min: 2, max: 5, chance: 0.65, stage: 1}
+    first-rewards: []
+  meteor:
+    # 可选：cron: '0 19 * * 6' 与 scheduled-world: world 控制定时刷新。
+    lifetime-seconds: 86400
+    file: meteor.nbt
+    chance: 0
+    limit: 100
+    spacing: 32
+    loot:
+      RAW_COPPER: {min: 1, max: 1, chance: 0.45, stage: 1}
+      RAW_IRON: {min: 1, max: 1, chance: 0.35, stage: 2}
+      RAW_GOLD: {min: 1, max: 1, chance: 0.3, stage: 3}
+      DIAMOND: {min: 1, max: 1, chance: 0.2, stage: 4}
+  wonder:
+    allow-near-altar: true
+    allow-near-spawn: true
+    file: wonder.nbt
+    chance: 0
+    limit: 20
+    spacing: 6
+    loot: {}
+  timed_armory:
+    file: supply.nbt
+    stage: 3
+    cron: '0 19 * * 6'
+    scheduled-world: world
+    lifetime-seconds: 10800
+    chance: 0
+    ring-min: 200
+    ring-max: 1000
+    guards: 2
+    guard-type: HUSK
+    spacing: 96
+    limit: 1
+    loot:
+      IRON_INGOT: {min: 1, max: 3, chance: 1, stage: 3}
+  supply:
+    file: supply.nbt
+    chance: 0
+    limit: 150
+    spacing: 64
+    guards: 1
+    guard-type: ZOMBIE
+    loot:
+      BREAD: {min: 2, max: 5, chance: 1}
+      OAK_LOG: {min: 1, max: 4, chance: 1}
+messages:
+  locked: '守卫仍在游荡。'
+  discovered: '你发现了遗迹 {site}。'

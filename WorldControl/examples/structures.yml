@@ -1,0 +1,67 @@
+# 合并到 plugins/WorldControl/rules.yml 的对应世界段，再执行 /wc reload。
+version: 1
+global: {}
+worlds:
+  lobby:
+    structures:
+      no-structures:
+        kind: placement
+        structure: '*'
+        enabled: false
+  resource:
+    structures:
+      plains-villages:
+        kind: placement
+        structure: minecraft:village_plains
+        enabled: true
+        biomes: [minecraft:plains, minecraft:meadow]
+        min-y: 60
+        max-y: 120
+        minimum-distance: 36
+        structures-per-tick: 1
+        salt: 2039
+        chance: 1.0
+        check-worldguard: true
+        protected-boxes:
+          - {min-x: -80, max-x: 80, min-y: -64, max-y: 320, min-z: -80, max-z: 80}
+      temple-trap:
+        kind: block
+        structure: minecraft:desert_pyramid
+        source: minecraft:tnt
+        target: minecraft:air
+      glowing-guards:
+        kind: encounter
+        structure: minecraft:mansion
+        source: minecraft:vindicator
+        target: minecraft:zombie
+        min-count: 3
+        max-count: 5
+        glowing: true
+        scale-with-difficulty: true
+      ruin-supplies:
+        kind: loot
+        structure: minecraft:desert_pyramid
+        per-player: true
+        rolls: 3
+        items:
+          - {item: minecraft:iron_ingot, weight: 8, min: 2, max: 5}
+          - item: minecraft:iron_sword
+            weight: 1
+            enchantments: {minecraft:sharpness: 2}
+      alternate-table:
+        kind: loot
+        structure: minecraft:stronghold
+        table: minecraft:chests/simple_dungeon
+        per-player: false
+      mine-spawner:
+        kind: spawner
+        structure: minecraft:mineshaft
+        entity: minecraft:zombie
+        min-delay: 240
+        max-delay: 420
+        count: 2
+        range: 3
+      temple-history:
+        kind: journal
+        structure: minecraft:desert_pyramid
+        structures-per-tick: 1

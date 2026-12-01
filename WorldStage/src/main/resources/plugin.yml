@@ -1,0 +1,18 @@
+name: WorldStage
+version: 1.0.0
+main: cn.fivecats.worldstage.WorldStagePlugin
+api-version: '1.21.11'
+load: STARTUP
+author: FiveCats
+description: 方界求生世界阶段与文明推进
+softdepend: [ProtocolLib, PlaceholderAPI, Vault, WorldGuard, WorldEdit, CloudWorlds, CloudItems, CloudForge, MythicMobs, Chunky, BlueMap, dynmap]
+commands:
+  ws:
+    description: 世界阶段、推进祭坛与管理
+    usage: /ws status
+    permission: worldstage.use
+permissions:
+  worldstage.use:
+    default: true
+  worldstage.admin:
+    default: op

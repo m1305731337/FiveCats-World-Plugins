@@ -1,0 +1,138 @@
+# 整个示例可在隔离测试服作为 rules.yml 使用。合并到现有文件时保留一个 version、worlds。
+# lobby 和 arena 是示例世界名。任何交付给正式服的配置应使用实际世界目录名。
+version: 1
+worlds:
+  lobby:
+    mobs:
+      no-natural-animals:
+        kind: spawn
+        category: ANIMAL
+        reasons: [NATURAL, CHUNK_GEN]
+        allow: false
+  arena:
+    mobs:
+      desert-husk:
+        kind: spawn
+        entity: minecraft:husk
+        reasons: [NATURAL]
+        biomes: [minecraft:desert]
+        min-y: -64
+        max-y: 100
+        max-light: 4
+        allow: false
+      sanctuary:
+        kind: spawn
+        category: MONSTER
+        reasons: [NATURAL]
+        region: [-32, -64, -32, 32, 320, 32]
+        exclusive: true
+        allow: false
+      cage-exception:
+        kind: spawn
+        entity: minecraft:zombie
+        reasons: [SPAWNER]
+        allow: true
+      monster-cap:
+        kind: limit
+        category: MONSTER
+        per-chunk: 30
+        per-world: 400
+      no-vex-eggs:
+        kind: spawn
+        entity: minecraft:vex
+        reasons: [SPAWNER_EGG, DISPENSE_EGG]
+        allow: false
+      non-admin-summon:
+        kind: summon
+        entity: minecraft:wither
+        op: false
+        allow: false
+      desert-champion:
+        kind: modify
+        entity: minecraft:husk
+        reasons: [SPAWNER]
+        biomes: [minecraft:desert]
+        name: '&6沙漠守卫'
+        name-visible: true
+        silent: true
+        ai: true
+        targeting: true
+        movement: true
+        burn-in-sunlight: false
+        glowing: true
+        lifetime-ticks: 6000
+        health-per-nearby-player: 2
+        player-radius: 12
+        difficulty-health-multiplier: {easy: 0.9, hard: 1.5}
+        loot-table: minecraft:entities/zombie
+        attributes:
+          minecraft:max_health: {operation: ADD_NUMBER, min: 4, max: 12}
+          minecraft:attack_damage: {operation: ADD_SCALAR, value: 0.25}
+        effects:
+          minecraft:speed: {level: 1, particles: false}
+        equipment:
+          hand:
+            item: minecraft:iron_sword
+            enchantments: {minecraft:sharpness: 2}
+            drop: 0.03
+          head: {item: minecraft:iron_helmet, drop: 0}
+      enderman-ground:
+        kind: block-change
+        entity: minecraft:enderman
+        blocks: [minecraft:grass_block, minecraft:dirt]
+        nearby-player-radius: 32
+        allow: false
+      farm-protection:
+        kind: block-change
+        entities: [minecraft:sheep, minecraft:ravager, minecraft:villager]
+        blocks: [minecraft:grass_block, minecraft:wheat, minecraft:farmland, minecraft:carrots]
+        allow: false
+      wolf-immunity:
+        kind: damage
+        entity: minecraft:wolf
+        causes: [FALL, DROWNING, CACTUS]
+        allow: false
+      neutral-wolves:
+        kind: target
+        entity: minecraft:wolf
+        targets: [minecraft:player, minecraft:villager, minecraft:iron_golem]
+        allow: false
+      no-drowned:
+        kind: transform
+        entity: minecraft:zombie
+        targets: [minecraft:drowned]
+        allow: false
+      no-barter:
+        kind: barter
+        entity: minecraft:piglin
+        allow: false
+      cows:
+        kind: breed
+        entity: minecraft:cow
+        cooldown-ticks: 400
+        foods: [minecraft:carrot]
+      zombie-cage:
+        kind: spawner
+        entity: minecraft:zombie
+        min-delay: 100
+        max-delay: 160
+        count: 3
+        range: 4
+        total-spawns: 100
+        total-kills: 75
+        on-exhausted: disable
+        allow-type-change: false
+        silk-touch: true
+        label: '&e{type} &7剩余 {remaining} {warning}'
+      trial-arena:
+        kind: trial
+        waves:
+          - {entity: minecraft:zombie, count: 3}
+          - {entity: minecraft:skeleton, count: 2}
+        simultaneous: 2
+        interval: 40
+        range: 3
+        reward-min-players: 1
+        reward-tables:
+          minecraft:spawners/trial_chamber/key: 1
+

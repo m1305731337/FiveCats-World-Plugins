@@ -1,0 +1,25 @@
+# 可调示例数值；条件描述的是从本阶段升入下一阶段的要求。
+number: 1
+id: wood
+name: '木器时代'
+description: '积攒木材，携手开启第一座推进祭坛。'
+icon: WOODEN_PICKAXE
+level-cap: 10
+minimum-level: 0
+radius: 1500
+tags: [wood]
+manual-entry: false
+fallback-days: 14
+fallback-mode: DIRECT
+notice-seconds: 300
+mode: N_OF_M
+required: 2
+conditions:
+  supplies: {type: item, target: OAK_LOG, goal: 256}
+  treasury: {type: coin, target: '*', goal: 1000}
+  hunters: {type: kill, target: ZOMBIE, goal: 80}
+# 可填原版 gamerule，如 doInsomnia，难度可留空以沿用世界设置。
+gamerules: {}
+difficulty: ''
+enter-commands: []
+

@@ -1,0 +1,25 @@
+# 可调示例数值；条件描述的是从本阶段升入下一阶段的要求。
+number: 5
+id: gold
+name: '金器时代'
+description: '开辟下界航线，筹备终焉远征。'
+icon: GOLDEN_PICKAXE
+level-cap: 70
+minimum-level: 40
+radius: 10000
+tags: [gold]
+manual-entry: false
+fallback-days: 45
+fallback-mode: DIRECT
+notice-seconds: 300
+mode: N_OF_M
+required: 2
+conditions:
+  supplies: {type: item, target: GOLD_INGOT, goal: 512}
+  treasury: {type: coin, target: '*', goal: 5000}
+  hunters: {type: kill, target: ZOMBIE, goal: 400}
+# 可填原版 gamerule，如 doInsomnia，难度可留空以沿用世界设置。
+gamerules: {}
+difficulty: ''
+enter-commands: []
+

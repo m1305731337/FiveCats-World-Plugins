@@ -1,0 +1,25 @@
+# 可调示例数值；条件描述的是从本阶段升入下一阶段的要求。
+number: 3
+id: copper
+name: '铜器时代'
+description: '打造铜器，寻找苏醒的铁矿。'
+icon: COPPER_PICKAXE
+level-cap: 35
+minimum-level: 16
+radius: 5000
+tags: [copper]
+manual-entry: false
+fallback-days: 35
+fallback-mode: DIRECT
+notice-seconds: 300
+mode: N_OF_M
+required: 2
+conditions:
+  supplies: {type: item, target: COPPER_INGOT, goal: 512}
+  treasury: {type: coin, target: '*', goal: 3000}
+  hunters: {type: kill, target: ZOMBIE, goal: 240}
+# 可填原版 gamerule，如 doInsomnia，难度可留空以沿用世界设置。
+gamerules: {}
+difficulty: ''
+enter-commands: []
+

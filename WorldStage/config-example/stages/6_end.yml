@@ -1,0 +1,25 @@
+# 可调示例数值；条件描述的是从本阶段升入下一阶段的要求。
+number: 6
+id: end
+name: '终焉时代'
+description: '远征末地，留下本季文明的记录。'
+icon: NETHERITE_PICKAXE
+level-cap: 100
+minimum-level: 56
+radius: 15000
+tags: [end]
+manual-entry: true
+fallback-days: 0
+fallback-mode: DIRECT
+notice-seconds: 300
+mode: N_OF_M
+required: 2
+conditions:
+  supplies: {type: item, target: DIAMOND, goal: 256}
+  treasury: {type: coin, target: '*', goal: 6000}
+  hunters: {type: kill, target: ZOMBIE, goal: 480}
+# 可填原版 gamerule，如 doInsomnia，难度可留空以沿用世界设置。
+gamerules: {}
+difficulty: ''
+enter-commands: []
+

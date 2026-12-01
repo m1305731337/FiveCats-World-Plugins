@@ -1,0 +1,25 @@
+# 可调示例数值；条件描述的是从本阶段升入下一阶段的要求。
+number: 4
+id: iron
+name: '铁器时代'
+description: '铁器普及，探索远海与林地。'
+icon: IRON_PICKAXE
+level-cap: 50
+minimum-level: 28
+radius: 7500
+tags: [iron]
+manual-entry: false
+fallback-days: 40
+fallback-mode: DIRECT
+notice-seconds: 300
+mode: N_OF_M
+required: 2
+conditions:
+  supplies: {type: item, target: IRON_INGOT, goal: 512}
+  treasury: {type: coin, target: '*', goal: 4000}
+  hunters: {type: kill, target: ZOMBIE, goal: 320}
+# 可填原版 gamerule，如 doInsomnia，难度可留空以沿用世界设置。
+gamerules: {}
+difficulty: ''
+enter-commands: []
+

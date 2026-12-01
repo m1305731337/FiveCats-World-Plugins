@@ -1,0 +1,43 @@
+# 列出的世界共享一条阶段线；请先填写要用于分阶段玩法的世界名。
+worlds: [world, world_nether, world_the_end]
+database:
+  # sqlite 可单机直接使用；多子服设 mysql，所有子服使用同一个专用空库。
+  mode: sqlite
+  url: 'jdbc:mysql://127.0.0.1:3306/worldstage?connectionTimeZone=UTC&connectTimeout=5000&socketTimeout=15000'
+  user: worldstage
+  password-env: WORLDSTAGE_DB_PASSWORD
+# 每个子服应有唯一名称，用于本地仪式去重。
+server-id: survival-1
+sync-seconds: 5
+confirm-seconds: 30
+vote-required: 3
+hooks:
+  placeholderapi: true
+  dynmap: true
+  bluemap: true
+  worldguard: true
+  cloudworlds: true
+  clouditems: true
+  cloudforge: true
+  level-service: true
+  # 指定返回整型的外部等级变量，留空时按服务注册或原版经验计算。
+  level-placeholder: ''
+  vanilla-level: true
+  economy-order: [vault, service]
+donation:
+  minimum: 1
+  maximum: 10000
+  cooldown-seconds: 2
+  announce-at: 500
+  # 各档位在每个赛季只发一次。外部命令可使用 {player}。
+  rewards: {}
+# CloudForge 实际 recipeId → 阶段文件中配置的解锁标签。
+forge-recipes: {}
+ritual:
+  # 各子服本地执行，命令需具有幂等语义。领取记录与外部插件命令无法共用事务。
+  pioneer-count: 3
+  pioneer-commands: []
+alerts:
+  stall-days: 7
+  fallback-hours: [72, 24, 1]
+# 运行中的数据库连接与 server-id 仅在停服后切换。

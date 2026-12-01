@@ -1,0 +1,87 @@
+# 所有示例均可单独关闭。命令由控制台执行，{player} 是原版玩家名，{stage_id} 是阶段 ID。
+ritual:
+  enabled: true
+  firework: false
+  lightning-effect: false
+  # 实体效果名、时长（秒）、放大值，例 ['haste,3600,0']
+  effects: []
+  xp-multiplier: 1.0
+  xp-duration-seconds: 0
+  announcements: []
+  interval-ticks: 60
+  gift-commands: []
+catchup:
+  enabled: true
+  # 落后档数 → 获得经验倍率。没有精确匹配时读取最近较低档位。
+  multiplier: {0: 1.0, 1: 1.15, 2: 1.30, 3: 1.50}
+milestones:
+  first_iron:
+    enabled: true
+    material: IRON_INGOT
+    title: 第一块铁锭
+    commands: []
+  first_diamond:
+    enabled: true
+    material: DIAMOND
+    title: 第一颗钻石
+    commands: []
+# 标准五段 cron（分 时 日 月 周，支持 *、列表、范围、步长），上海时区，整点后的首个调度 tick 触发。
+timezone: Asia/Shanghai
+schedules: {}
+#  copper_week:
+#    cron: '0 19 * * 6'
+#    stages: [2]
+#    commands: ['say 大炼铜周活动开启']
+corruption:
+  enabled: false
+  # 相对于每个世界实际边界半径，使用方形环带。
+  fraction: 0.9
+  effects: ['weakness,8,0']
+  monster-health: 1.3
+  monster-damage: 1.2
+  spirit-drain: 1.5
+  # 专属掉落也经过物品封锁表。
+  drops: {ROTTEN_FLESH: {chance: 0.18, min: 1, max: 2}}
+blood-moon:
+  enabled: false
+  cron: '0 19 * * 6'
+  duration-seconds: 600
+  spawn-multiplier: 1.4
+  elite-multiplier: 2.0
+  spirit-drain: 2.0
+  # 自定义资源包可监听这两个命令钩子控制外观。
+  start-commands: []
+  end-commands: []
+  mob-damage: 1.25
+  drops: 1.25
+  announcement: '<red>血月升起了，夜间怪物变得更强。'
+meteor:
+  enabled: false
+  structure: meteor
+  world: world
+  cron: '0 20 * * *'
+  first-days: 4
+  attempts: 6  # 地面不适用时允许依次试选的落点数
+  min-fraction: 0.45
+  max-fraction: 0.86
+  announce: '<gold>陨石撞击了 {x}, {z} 一带。'
+  fuzz: 200
+wonder:
+  enabled: false
+  structure: wonder
+  # 当前阶段祭坛条件；与 stages/*.yml 的 id 相同。可在主配置将每阶段条件命名为 supplies。
+  condition: supplies
+  # 每个阶段序号乘以下列偏移，每座奇观使用独立地块。
+  retry-seconds: 60
+  offset-x: 16
+  offset-z: 0
+supply:
+  enabled: false
+  structure: supply
+  # 新扩张区块首次加载时的落点概率，受对应遗迹数量/间距等保护配置约束。
+  chance: 0.002
+season-end:
+  # ISO 带时区截止时间；空值关闭。end-stage 默认为配置的最后阶段。
+  at: ''
+  text: '<red>赛季结束倒计时 · {remaining}'
+  commands: []

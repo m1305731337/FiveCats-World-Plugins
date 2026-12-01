@@ -1,0 +1,16 @@
+name: WorldControl
+version: '1.0.0'
+api-version: '1.21.11'
+main: dev.worldcontrol.WorldControl
+load: STARTUP
+softdepend: [WorldGuard]
+description: Per-world block, mob and structure rules for Paper
+commands:
+  wc:
+    description: 世界规则管理
+    usage: /wc help
+    permission: worldcontrol.admin
+permissions:
+  worldcontrol.admin:
+    description: 查看、修改规则和运行世界管理命令
+    default: op

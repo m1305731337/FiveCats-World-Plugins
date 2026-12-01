@@ -1,0 +1,25 @@
+# 可调示例数值；条件描述的是从本阶段升入下一阶段的要求。
+number: 2
+id: stone
+name: '石器时代'
+description: '开采煤与铜，为文明积蓄燃料。'
+icon: STONE_PICKAXE
+level-cap: 20
+minimum-level: 8
+radius: 3000
+tags: [stone]
+manual-entry: false
+fallback-days: 30
+fallback-mode: DIRECT
+notice-seconds: 300
+mode: N_OF_M
+required: 2
+conditions:
+  supplies: {type: item, target: COBBLESTONE, goal: 1024}
+  treasury: {type: coin, target: '*', goal: 2000}
+  hunters: {type: kill, target: ZOMBIE, goal: 160}
+# 可填原版 gamerule，如 doInsomnia，难度可留空以沿用世界设置。
+gamerules: {}
+difficulty: ''
+enter-commands: []
+

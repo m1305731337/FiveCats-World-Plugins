@@ -1,0 +1,31 @@
+# WorldControl / Paper 1.21.11 / Java 21
+# 把 lobby 改成主城实际世界名，再执行 /wc reload。
+# 按规则名逐条覆盖全局；同名世界规则可用 inherit: true 恢复继承。
+# active 控制规则是否参与匹配；allow / enabled 控制匹配后的动作。
+version: 1
+global: {}
+worlds:
+  lobby:
+    mobs:
+      no-natural-animals:
+        kind: spawn
+        category: ANIMAL
+        reasons: [NATURAL, CHUNK_GEN]
+        allow: false
+    structures:
+      no-new-structures:
+        kind: placement
+        structure: '*'
+        enabled: false
+    blocks:
+      # 示例默认关闭。先改 source 和 target，再用 GUI 或 active: true 启用。
+      replace-diamond:
+        active: false
+        kind: replace
+        source: [minecraft:diamond_ore, minecraft:deepslate_diamond_ore]
+        target: minecraft:stone
+        chance: 1.0
+        min-height: -64
+        max-height: 32
+    # 这里的规则覆盖仅作用于 lobby；取消配置后恢复此前的世界值。
+    gamerules: {}

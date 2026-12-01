@@ -1,0 +1,51 @@
+# 名单解锁按阶段累计。weights 为原版尝试的保留概率（0..1）。
+mode: whitelist
+blacklist-first: true
+blacklist: []
+control-reasons: [NATURAL, CHUNK_GEN, SPAWNER, TRIAL_SPAWNER, PATROL, RAID, REINFORCEMENTS, VILLAGE_INVASION, BUILD_WITHER]
+unlock:
+  '1': [ZOMBIE, SKELETON, SPIDER, CAVE_SPIDER, COW, SHEEP, PIG, CHICKEN, BAT, SQUID, GLOW_SQUID, COD, SALMON, TROPICAL_FISH, PUFFERFISH, BEE, HORSE, DONKEY, VILLAGER, WANDERING_TRADER, WOLF, CAT]
+  '2': [CREEPER, STRAY, DROWNED, RABBIT, HUSK]
+  '3': [WITCH, SILVERFISH, RAVAGER, PILLAGER, EVOKER, VINDICATOR, IRON_GOLEM]
+  '4': [ENDERMAN, BLAZE, PHANTOM, BREEZE]
+  '5': [PIGLIN, HOGLIN, GHAST, WITHER_SKELETON, MAGMA_CUBE, STRIDER, ZOMBIFIED_PIGLIN, PIGLIN_BRUTE, FOX]
+  '6': [SHULKER, ENDERMITE, WITHER, WARDEN, ENDER_DRAGON]
+weights: {}
+biomes:
+  snowy_plains: {STRAY: 1.0}
+rings:
+  '0': {density: 1.0, elite: 0, deny: []}
+  '1000': {density: 1.0, elite: 0.01, deny: []}
+  '3000': {density: 1.0, elite: 0.025, deny: []}
+weather: {day: 1.0, night: 1.0, rain: 1.0, thunder: 1.0}
+# 0 表示跟随服务器自身上限。类别取 Bukkit SpawnCategory。
+caps: {total: 0, per-player: 0, player-radius: 96, categories: {}}
+# 原版自然生成尝试的保留倍率；1 表示原版频率。
+natural-rate: {}
+# 可选在对应天气的生成点产生自定义怪，例如 thunder: {chance: 0.01, command: 'mm mobs spawn StormMob 1 {world},{x},{y},{z}'}
+weather-spawns: {}
+# 可选原版战斗插件兜底。示例阶段条目 '3': {health: 1.2, attack: 1.1}
+scaling: {write-level: false, level-spread: 5, stages: {}}
+elites:
+  per-ring-cap: 8
+  min-affixes: 1
+  max-affixes: 2
+  start-hour: 0
+  end-hour: 23
+  quality: {elite: 0.9, rare: 0.1}
+elite-health-multiplier: 1.5
+elite-damage-multiplier: 1.15
+spawner-replacements: {CREEPER: ZOMBIE}
+raid-stage: 3
+# 例如 giant: {type: ZOMBIE, stage: 3, health: 180, name: '荒野巨兽', lifetime-seconds: 900, rewards: ['give {player} emerald 4']}
+bosses:
+  wilderness_champion:
+    type: HUSK
+    stage: 3
+    name: '荒原守望者'
+    health: 160
+    lifetime-seconds: 900
+    # 例如 cron: '0 20 * * 6'，指定 world 与 position: [x,y,z] 后生效。
+    cron: ''
+    rewards: []
+    rank-rewards: []
